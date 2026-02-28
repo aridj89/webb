@@ -1,0 +1,135 @@
+/* ===== HEADER ===== */
+.liquid-header {
+    position: fixed;
+    top: 1.2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 88%;
+    max-width: 1100px;
+    height: 64px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 2rem;
+    z-index: 1000;
+
+    /* LIQUID GLASS */
+    background: rgba(20, 20, 20, 0.55);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.liquid-header:hover {
+    transform: translateX(-50%);
+    background: rgba(25, 25, 25, 0.65);
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow:
+        0 16px 48px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* ===== LOGO ===== */
+.header-logo-left {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.logo-img {
+    height: 36px;
+    width: auto;
+}
+
+/* ===== NAV CENTER ===== */
+.header-nav-center {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.nav-link {
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.82);
+    letter-spacing: 0.3px;
+    transition: color 0.2s ease;
+    white-space: nowrap;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #ffffff;
+}
+
+/* ===== RIGHT ACTIONS ===== */
+.header-actions-right {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    flex-shrink: 0;
+}
+
+.auth-link {
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.8);
+    transition: color 0.2s ease;
+}
+
+.auth-link:hover {
+    color: #ffffff;
+}
+
+/* Sign Up outlined pill button */
+.signup-btn {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #ffffff !important;
+    background: transparent;
+    padding: 0.45rem 1.3rem;
+    border-radius: 50px;
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
+    transition: background 0.25s ease, border-color 0.25s ease;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.signup-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.85);
+    transform: none;
+    box-shadow: none;
+}
+
+/* Sign Out button */
+.logout-btn {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.75) !important;
+    background: transparent;
+    padding: 0.45rem 1.3rem;
+    border-radius: 50px;
+    border: 1.5px solid rgba(255, 255, 255, 0.25);
+    transition: all 0.25s ease;
+    cursor: pointer;
+}
+
+.logout-btn:hover {
+    color: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.6);
+    background: rgba(255, 255, 255, 0.05);
+}
