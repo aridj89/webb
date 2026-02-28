@@ -6,9 +6,17 @@ import Home from './components/Home'
 import SignUp from './components/SignUp'
 import SignIn from './components/SignIn'
 import Dashboard from './components/Dashboard'
+import AdminDashboard from './components/AdminDashboard'
 
 function App() {
   const [currentPage, setCurrentPage] = useState('home')
+  const [user, setUser] = useState(null)
+
+  const handleLogout = () => {
+    import('./services/api').then(({ default: api }) => api.logout())
+    setUser(null)
+    setCurrentPage('home')
+  }
 
   return (
     <Background>
@@ -16,6 +24,8 @@ function App() {
         <Header
           setCurrentPage={setCurrentPage}
           currentPage={currentPage}
+          user={user}
+          onLogout={handleLogout}
         />
       )}
       <div className="layout">
@@ -23,8 +33,9 @@ function App() {
           {currentPage === 'home' && <Home />}
           {currentPage === 'about' && <About />}
           {currentPage === 'signup' && <SignUp setCurrentPage={setCurrentPage} />}
-          {currentPage === 'signin' && <SignIn setCurrentPage={setCurrentPage} />}
-          {currentPage === 'dashboard' && <Dashboard />}
+          {currentPage === 'signin' && <SignIn setCurrentPage={setCurrentPage} setUser={setUser} />}
+          {currentPage === 'dashboard' && <Dashboard user={user} />}
+          {currentPage === 'adminDashboard' && <AdminDashboard user={user} setUser={setUser} setCurrentPage={setCurrentPage} />}
         </main>
       </div>
 
@@ -50,4 +61,3 @@ function App() {
 }
 
 export default App
-

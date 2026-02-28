@@ -2,28 +2,44 @@ import React, { useState } from 'react';
 import './SignIn.css';
 import api from '../services/api';
 
-export default function SignIn({ setCurrentPage }) {
+export default function SignIn({ setCurrentPage, setUser }) {
     const [formData, setFormData] = useState({
         email: '',
         password: ''
     });
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState('');
 
     const handleChange = (e) => {
         setFormData({ ...formData, [e.target.name]: e.target.value });
+        setError('');
     };
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        setLoading(true);
+        setError('');
         try {
             await api.login({
-                username: formData.email, // Django login expects 'username' (which we set to email)
+                username: formData.email,
                 password: formData.password
             });
-            alert('Login successful!');
-            setCurrentPage('dashboard');
-        } catch (error) {
-            console.error('Login error:', error);
-            alert('Error: ' + error.message);
+
+            // Fetch user info to determine role
+            const me = await api.getMe();
+            setUser(me);
+
+            // Route based on role
+            if (me.is_staff || me.is_superuser) {
+                setCurrentPage('adminDashboard');
+            } else {
+                setCurrentPage('dashboard');
+            }
+        } catch (err) {
+            console.error('Login error:', err);
+            setError('Invalid credentials. Please try again.');
+        } finally {
+            setLoading(false);
         }
     };
 
@@ -37,9 +53,9 @@ export default function SignIn({ setCurrentPage }) {
 
                 <form className="signin-form" onSubmit={handleSubmit}>
                     <div className="input-group">
-                        <label>Email Address</label>
+                        <label>Email or Username</label>
                         <input
-                            type="email"
+                            type="text"
                             name="email"
                             placeholder="name@example.com"
                             value={formData.email}
@@ -60,7 +76,12 @@ export default function SignIn({ setCurrentPage }) {
                             autoComplete="off"
                         />
                     </div>
-                    <button type="submit" className="signin-submit-btn">Connection</button>
+
+                    {error && <p style={{ color: '#ff4747', fontSize: '0.85rem', marginTop: '-0.5rem' }}>{error}</p>}
+
+                    <button type="submit" className="signin-submit-btn" disabled={loading}>
+                        {loading ? 'Signing in...' : 'Sign In'}
+                    </button>
                 </form>
 
                 <div className="signin-footer">

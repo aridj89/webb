@@ -1,9 +1,12 @@
 import React from 'react';
 import './Header.css';
 
-export default function Header({ setCurrentPage, currentPage }) {
-    return (
-        <header className="liquid-header">
+export default function Header({ setCurrentPage, currentPage, user, onLogout }) {
+    const isAutoHidePage = currentPage === 'adminDashboard';
+    const isLoggedIn = currentPage === 'dashboard' || currentPage === 'adminDashboard';
+
+    const headerContent = (
+        <header className={`liquid-header ${isAutoHidePage ? 'auto-hide' : ''}`}>
             <div className="header-logo-left">
                 <a href="#" onClick={(e) => { e.preventDefault(); setCurrentPage('home'); }}>
                     <img src="/logo.png" alt="Logo" className="logo-img" />
@@ -11,18 +14,17 @@ export default function Header({ setCurrentPage, currentPage }) {
             </div>
 
             <nav className="header-nav-center">
-                {currentPage === 'dashboard' ? (
+                {isLoggedIn ? (
                     <>
                         <a
                             href="#"
                             className={`nav-link ${currentPage === 'dashboard' ? 'active' : ''}`}
-                            onClick={(e) => { e.preventDefault(); setCurrentPage('dashboard'); }}
+                            onClick={(e) => { e.preventDefault(); setCurrentPage(user?.is_staff ? 'adminDashboard' : 'dashboard'); }}
                         >
-                            Services
+                            {user?.is_staff ? 'Admin Panel' : 'Dashboard'}
                         </a>
-                        <a href="#" className="nav-link">Websites</a>
-                        <a href="#" className="nav-link">Media</a>
-                        <a href="#" className="nav-link">Contact</a>
+                        <a href="#" className="nav-link">Services</a>
+                        <a href="#" className="nav-link">Portfolio</a>
                     </>
                 ) : (
                     <>
@@ -47,11 +49,11 @@ export default function Header({ setCurrentPage, currentPage }) {
             </nav>
 
             <div className="header-actions-right">
-                {currentPage === 'dashboard' ? (
+                {isLoggedIn ? (
                     <a
                         href="#"
                         className="nav-link auth-link logout-btn"
-                        onClick={(e) => { e.preventDefault(); setCurrentPage('home'); }}
+                        onClick={(e) => { e.preventDefault(); onLogout ? onLogout() : setCurrentPage('home'); }}
                     >
                         Sign Out
                     </a>
@@ -76,4 +78,10 @@ export default function Header({ setCurrentPage, currentPage }) {
             </div>
         </header>
     );
+
+    return isAutoHidePage ? (
+        <div className="header-trigger-zone admin-trigger-zone">
+            {headerContent}
+        </div>
+    ) : headerContent;
 }
